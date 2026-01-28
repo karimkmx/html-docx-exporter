@@ -17,14 +17,18 @@ WORKDIR /app
 COPY package.json ./
 RUN npm install
 
-# Copy all application files (this includes data2.json)
+# Copy all application files
 COPY . .
 
 # Create temp directory with full permissions for LibreOffice
+# We use /app/tmp to match the path in your server.js
 RUN mkdir -p /app/tmp && \
     chmod 777 /app/tmp
 
-# Expose port 3010 to match your request
+# Expose port 3010
 EXPOSE 3010
+
+# Set environment variable to ensure LibreOffice doesn't try to use a GUI
+ENV HOME=/tmp
 
 CMD ["node", "server.js"]
